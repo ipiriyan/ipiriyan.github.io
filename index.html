@@ -26,8 +26,20 @@
     --green: #1e4d36;
     --gold: #b08d3c;
     --maxw: 760px;
+    --github: #181717; 
+    --linkedin: #0A66C2; 
   }
-  :root[data-theme="dark"] { --bg: #0a0a0a; --fg: #f2f2f2; --muted: #8e8e8e; --line: #1f1f1f; --green: #5fa37e; --gold: #d4b064; color-scheme: dark; }
+  :root[data-theme="dark"] { 
+    --bg: #0a0a0a; 
+    --fg: #f2f2f2; 
+    --muted: #8e8e8e; 
+    --line: #1f1f1f; 
+    --green: #5fa37e; 
+    --gold: #d4b064; 
+    --github: #f0f6fc; 
+    --linkedin: #3b8fe0; 
+    color-scheme: dark; 
+  }
   body { transition: background-color .25s, color .25s; }
 
   .theme-toggle { background: none; border: 1px solid var(--line); color: var(--fg); width: 34px; height: 34px; border-radius: 50%;
@@ -62,7 +74,31 @@
   h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 20px; }
   h1 em { font-style: normal; color: var(--green); }
   .lede { color: var(--muted); font-size: 1.08rem; max-width: 58ch; }
-  .links-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; font-size: 0.95rem; }
+  .lede em { font-style: normal; color: var(--green); font-weight: 500; }
+  .links-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 10px; font-size: 0.95rem; align-items: center;}
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid;
+       border-radius: 6px; font-weight: 500; line-height: 1.4; transition: background-color .2s, color .2s; }
+
+  .btn-gold  { border-color: var(--gold);  color: var(--gold); }
+  .btn-gold:hover  { background: var(--gold);  color: var(--bg); }
+
+  .btn-green { border-color: var(--green); color: var(--green); }
+  .btn-green:hover { background: var(--green); color: var(--bg); }
+  .btn svg.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .btn-github   { border-color: var(--github);   color: var(--github); }
+  .btn-github:hover   { background: var(--github);   color: var(--bg); }
+
+  .btn-linkedin { border-color: var(--linkedin); color: var(--linkedin); }
+  .btn-linkedin:hover { background: var(--linkedin); color: #fff; }
+  .status { font-size: 1rem; color: var(--muted); margin-top: 6px; min-height: 1.7em; }
+  .status #typed b { color: var(--gold); font-weight: 400; }
+  .caret { color: var(--gold); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 
   section { padding: 64px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
@@ -104,7 +140,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Piriyan K<span>.</span></a>
+    <a class="brand" href="#top">Ishaipiriyan Karunakularatnam<span>.</span></a>
     <div class="nav-right">
       <ul>
         <li><a href="#about">About</a></li>
@@ -124,19 +160,36 @@
 <header id="top">
   <div class="wrap">
     <!-- <img class="avatar" src="https://github.com/ipiriyan2002.png?size=240" alt="Portrait of Piriyan" width="104" height="104" /> -->
-    <p class="kicker mono">AI / ML Engineer · Software Engineer · UK</p>
-    <h1>Ishaipiriyan Karunakularatnam.<br><em>I build AI systems that work in the real world.</em></h1>
-    <p class="lede">
-      I take machine learning from research to production. My work covers large language models, computer vision, OCR and NLP.
-      I've presented it at international conferences and published it in a peer-reviewed journal.
-    </p>
+    <p class="kicker mono">Hello world!</p>
+  <h1>hi, I'm <em>Piriyan</em>.</h1>
+  <p class="status mono" aria-hidden="true">&gt; <span id="typed"></span><span class="caret">_</span></p>
+  <p class="sr-only">Currently looking for my next ML role.</p>
+  <div class="links-row">
+    <!-- <a href="mailto:ipiriyan2002@gmail.com">Email</a> -->
     <div class="links-row">
-      <a href="mailto:ipiriyan2002@gmail.com">Email</a>
-      <a href="https://github.com/ipiriyan2002" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/ipiriyan2002" target="_blank" rel="noopener">LinkedIn</a>
-      <!-- Add a CV PDF next to this file and uncomment: -->
-      <!-- <a href="CV_Piriyan.pdf">CV</a> -->
+      <a class="btn btn-gold" href="mailto:ipiriyan2002@gmail.com">Say hi →</a>
+
+      <a class="btn btn-github" href="https://github.com/ipiriyan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+
+      <a class="btn btn-linkedin" href="https://linkedin.com/in/ipiriyan2002" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.37v6.887zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+
+      <a class="btn btn-green" href="resources/CV_Piriyan.pdf target="_blank" rel="noopener">
+      <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/>
+      </svg>
+      CV
+    </a>
     </div>
+    
+  </div>
   </div>
 </header>
 
@@ -340,6 +393,41 @@
 </footer>
 
 <script>
+    // Edit these. Keep every line true.
+  const lines = [
+    ["currently", "looking for my next ML role"],
+    ["next up", "building JARVIS"],
+    ["cooking", "something spicy"],
+    ["reading", "Human Universe by Brian Cox"],
+    ["playing", "Terraria"]
+  ];
+  const el = document.getElementById('typed');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const render = (k, v) => `<b>${k}:</b> ${v}`;
+
+  if (reduce) {
+    el.innerHTML = render(...lines[0]);
+  } else {
+    let i = 0;
+    const type = async () => {
+      const [k, v] = lines[i];
+      const full = `${k}: ${v}`;
+      for (let n = 1; n <= full.length; n++) {            // type
+        const s = full.slice(0, n), c = s.indexOf(':');
+        el.innerHTML = c === -1 ? `<b>${s}</b>` : `<b>${s.slice(0, c + 1)}</b>${s.slice(c + 1)}`;
+        await new Promise(r => setTimeout(r, 45));
+      }
+      await new Promise(r => setTimeout(r, 2200));        // pause
+      for (let n = full.length; n >= 0; n--) {             // delete
+        const s = full.slice(0, n), c = s.indexOf(':');
+        el.innerHTML = c === -1 ? `<b>${s}</b>` : `<b>${s.slice(0, c + 1)}</b>${s.slice(c + 1)}`;
+        await new Promise(r => setTimeout(r, 20));
+      }
+      i = (i + 1) % lines.length;
+      type();
+    };
+    type();
+  }
   document.getElementById('yr').textContent = new Date().getFullYear();
   document.getElementById('themeToggle').addEventListener('click', function () {
     var root = document.documentElement;
