@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Piriyan Karunakularatnam — AI / ML Engineer</title>
+<meta name="description" content="AI/ML engineer in the UK working across LLMs, computer vision, OCR and NLP — from research to production." />
+<script>
+  /* Set theme before paint to avoid a flash: saved choice, else system setting */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --muted: #6b6b6b;
+    --line: #e6e6e6;
+    --green: #1e4d36;
+    --gold: #b08d3c;
+    --maxw: 760px;
+  }
+  :root[data-theme="dark"] { --bg: #0a0a0a; --fg: #f2f2f2; --muted: #8e8e8e; --line: #1f1f1f; --green: #5fa37e; --gold: #d4b064; color-scheme: dark; }
+  body { transition: background-color .25s, color .25s; }
+
+  .theme-toggle { background: none; border: 1px solid var(--line); color: var(--fg); width: 34px; height: 34px; border-radius: 50%;
+                  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: border-color .2s, color .2s; }
+  .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle .sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+  :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.7; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s, color .2s; }
+  a:hover { color: var(--green); border-color: var(--gold); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; }
+
+  nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 5; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .brand { font-weight: 600; border: 0; }
+  nav .brand span { color: var(--gold); }
+  nav ul { display: flex; gap: 20px; list-style: none; }
+  nav ul a { border: 0; color: var(--muted); font-size: 0.88rem; }
+  nav ul a:hover { color: var(--fg); }
+  @media (max-width: 700px) { nav ul { display: none; } }
+
+  header { padding: 110px 0 80px; }
+  .avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 28px;
+            border: 1px solid var(--line); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--gold); filter: grayscale(1); }
+  .kicker { color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 20px; }
+  h1 em { font-style: normal; color: var(--green); }
+  .lede { color: var(--muted); font-size: 1.08rem; max-width: 58ch; }
+  .links-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; font-size: 0.95rem; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
+  h2::before { content: ""; width: 18px; height: 1px; background: var(--gold); }
+  h3 { font-size: 1.05rem; font-weight: 600; }
+  p + p { margin-top: 14px; }
+
+  .bio p { font-size: 1.05rem; }
+  .bio strong { font-weight: 500; color: var(--green); }
+
+  .stack { display: grid; grid-template-columns: 140px 1fr; row-gap: 14px; column-gap: 24px; }
+  .stack dt { color: var(--muted); font-size: 0.9rem; }
+  .stack dd { font-size: 0.95rem; }
+  @media (max-width: 560px) { .stack { grid-template-columns: 1fr; row-gap: 2px; } .stack dd { margin-bottom: 12px; } }
+
+  .item { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .item:first-of-type { padding-top: 0; }
+  .item:last-child { border-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .meta { color: var(--muted); }
+  .item .sub { color: var(--gold); font-size: 0.9rem; margin: 2px 0 8px; }
+  .item p, .item li { color: var(--muted); font-size: 0.95rem; }
+  .item ul { padding-left: 18px; margin-top: 6px; }
+  .tags { margin-top: 10px; color: var(--green); }
+  .metric { color: var(--green); font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
+  .skills h3 { font-size: 0.95rem; margin-bottom: 6px; }
+  .skills h3::before { content: "— "; color: var(--gold); }
+  .skills p { color: var(--muted); font-size: 0.92rem; }
+
+  #contact p { color: var(--muted); max-width: 52ch; }
+  .email { display: inline-block; margin-top: 18px; font-size: 1.3rem; font-weight: 500; border-bottom: 2px solid var(--gold); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Piriyan K<span>.</span></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <img class="avatar" src="https://github.com/ipiriyan2002.png?size=240" alt="Portrait of Piriyan" width="104" height="104" />
+    <p class="kicker mono">AI / ML Engineer · UK</p>
+    <h1>Ishaipiriyan Karunakularatnam.<br><em>I build AI systems that work in the real world.</em></h1>
+    <p class="lede">
+      I take machine learning from research to production. My work covers large language models, computer vision, OCR and NLP.
+      I've presented it at international conferences and published it in a peer-reviewed journal.
+    </p>
+    <div class="links-row">
+      <a href="mailto:ipiriyan2002@gmail.com">Email</a>
+      <a href="https://github.com/ipiriyan2002" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/ipiriyan2002" target="_blank" rel="noopener">LinkedIn</a>
+      <!-- Add a CV PDF next to this file and uncomment: -->
+      <!-- <a href="CV_Piriyan.pdf">CV</a> -->
+    </div>
+  </div>
+</header>
+
+<section id="about" class="bio">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>
+      I'm an AI and machine learning engineer with an MEng in Computer Science with AI from the University of Southampton
+      and over two years of industry research experience. Most recently I was a <strong>Research Associate on the Digital team at the
+      Royal Botanic Gardens, Kew</strong>. There I designed, evaluated and deployed LLM-based systems from start to finish.
+    </p>
+    <p>
+      I work across the full ML lifecycle: framing the problem with stakeholders, choosing and benchmarking models,
+      fine-tuning, measuring results rigorously, and shipping systems people can use. I'm comfortable on HPC clusters,
+      I serve open-weight models with vLLM, and I've implemented architectures like Faster R-CNN from the original papers.
+      Right now I'm focused on model training and fine-tuning, and on building my own personal AI assistant.
+    </p>
+    <p class="meta" style="font-size:0.95rem">Outside of code: cooking, manga &amp; anime, and photography. I speak English and Tamil.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Tech stack</h2>
+    <dl class="stack">
+      <dt>Languages</dt><dd>Python, Bash</dd>
+      <dt>ML / DL</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn</dd>
+      <dt>LLM frameworks</dt><dd>LangChain</dd>
+      <dt>Inference</dt><dd>vLLM, Ollama, llama.cpp</dd>
+      <dt>Data</dt><dd>Pandas, NumPy, Pydantic</dd>
+      <dt>Documents &amp; OCR</dt><dd>PyMuPDF, Tesseract, Kraken, MMOCR</dd>
+      <dt>Infrastructure</dt><dd>Linux, HPC, Slurm</dd>
+      <dt>Dev tools</dt><dd>Git, uv, Miniconda</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <div class="item">
+      <div class="item-head"><h3>LLM document-understanding system</h3><span class="meta mono">2024 — 2025</span></div>
+      <div class="sub">Royal Botanic Gardens, Kew</div>
+      <p>
+        An end-to-end LLM and OCR system that turns unstructured historical catalogues into structured, database-ready data.
+        I benchmarked several LLMs and OCR engines for accuracy and speed, and designed a chunking strategy that keeps context across
+        long documents. It runs on local open-weight models, so data stays in-house, and every record can be traced back to its source page.
+      </p>
+      <p class="tags mono"><span class="metric">86–91% F1</span> · LangChain · vLLM · OCR · HPC</p>
+      <p style="margin-top:8px;font-size:0.9rem"><a href="https://doi.org/10.3897/biss.9.182910" target="_blank" rel="noopener">Published abstract →</a></p>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><h3>Scientific information-extraction toolkit</h3><span class="meta mono">2025 — 2026</span></div>
+      <div class="sub">Royal Botanic Gardens, Kew · Presented at TDWG 2026</div>
+      <p>
+        A reusable two-stage LLM toolkit. It first finds the relevant passages in academic papers, then extracts validated, schema-bound
+        records from them. Models are served with vLLM on GPU nodes and run as batch jobs via Slurm. Results are checked against external APIs,
+        and the system is measured against a hand-built gold-standard set.
+      </p>
+      <p class="tags mono">vLLM · Pydantic · REST APIs · Evaluation</p>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><h3>Faster R-CNN from scratch &amp; multimodal extraction</h3><span class="meta mono">2022 — 2023</span></div>
+      <div class="sub">MEng individual project, University of Southampton</div>
+      <p>
+        I implemented Faster R-CNN in PyTorch from the original paper: the region proposal network, anchor generation and detection head.
+        I combined it with OCR to classify product images and flag listings derived from endangered species. The model was trained on HPC.
+      </p>
+      <p class="tags mono">PyTorch · Computer vision · MMOCR</p>
+      <!-- <p><a href="https://github.com/ipiriyan2002/REPO">Code →</a></p> -->
+    </div>
+
+    <div class="item">
+      <div class="item-head"><h3>NLP web crawler</h3><span class="meta mono">2023</span></div>
+      <div class="sub">Royal Botanic Gardens, Kew</div>
+      <p>
+        I optimised and deployed an NLP crawler for testing on live websites and packaged it with Miniconda for reproducible, cross-platform installation.
+        I also wrote the user documentation and co-hosted a training workshop for 30+ non-technical users.
+      </p>
+      <p class="tags mono">Python · Anaconda · Documentation</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="item-head"><h3>Research Associate — Digital</h3><span class="meta mono">Oct 2024 — Oct 2026</span></div>
+      <div class="sub">Royal Botanic Gardens, Kew · London</div>
+      <ul>
+        <li>Designed and built an end-to-end LLM system turning unstructured text into structured datasets, reaching 86–91% F1 across key fields.</li>
+        <li>Benchmarked LLMs and OCR engines for accuracy and speed, and developed chunking strategies for long documents.</li>
+        <li>Served LLMs with vLLM on GPU nodes of an HPC cluster, running large batch workloads via Slurm.</li>
+        <li>Curated annotated ground-truth sets for evaluation, and enforced data quality with Pydantic validation and source traceability.</li>
+        <li>Built a reusable, documented extraction toolkit for academic literature.</li>
+        <li>Wrote user documentation and co-hosted a training workshop for 30+ non-specialist users.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><h3>Science Undergraduate Project Intern</h3><span class="meta mono">Sep 2023 — Dec 2023</span></div>
+      <div class="sub">Royal Botanic Gardens, Kew · Hybrid</div>
+      <ul>
+        <li>Optimised and deployed NLP software for testing on live websites.</li>
+        <li>Packaged the software with Miniconda for reproducible, cross-platform installation.</li>
+        <li>Worked with cross-functional teams and wrote guides for non-technical users.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><h3>Research Assistant</h3><span class="meta mono">Feb 2023 — Jun 2023</span></div>
+      <div class="sub">University of Southampton</div>
+      <ul>
+        <li>Built a data pre-processing pipeline for OCR model training, with automated config generation.</li>
+        <li>Trained and benchmarked deep learning models on GPU HPC nodes via Slurm on the CORD dataset, with full error analysis.</li>
+        <li>Wrote documentation, fixed bugs and tested models, continuing voluntarily after the contract ended.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>LLM engineering</h3><p>RAG, structured output, prompt design, model serving and fine-tuning with LoRA.</p></div>
+      <div><h3>Deep learning</h3><p>Implementing architectures from papers and training models from scratch on GPU clusters.</p></div>
+      <div><h3>Computer vision &amp; OCR</h3><p>Object detection, text detection and recognition, and document layout.</p></div>
+      <div><h3>NLP</h3><p>Classification, information extraction and text pre-processing.</p></div>
+      <div><h3>Evaluation</h3><p>Building gold-standard sets, measuring per-field F1 and analysing errors before shipping.</p></div>
+      <div><h3>Communication</h3><p>Conference talks, published writing, documentation and teaching non-technical users.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="talks">
+  <div class="wrap">
+    <h2>Talks &amp; publications</h2>
+    <div class="item">
+      <div class="item-head"><h3>LLM-Based Pipeline for Extracting Nomenclatural Acts from Taxonomic Literature</h3><span class="meta mono">Talk · 2026</span></div>
+      <div class="sub">TDWG 2026 · Oslo, Norway (online contributed talk)</div>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>LLM-based transcription of botanical catalogues for digital access to special collections</h3><span class="meta mono">Talk · 2025</span></div>
+      <div class="sub">Living Data 2025 · Bogotá, Colombia (in-person contributed talk)</div>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>LLM-Based Transcription of Botanical Catalogues for Digital Access to Special Collections</h3><span class="meta mono">Publication · 2025</span></div>
+      <div class="sub">Biodiversity Information Science and Standards (BISS), 9: e182910</div>
+      <p>Karunakularatnam, I., Nicolson, N., Reis, P., &amp; Upton, M. Conference abstract.
+        <a href="https://doi.org/10.3897/biss.9.182910" target="_blank" rel="noopener">doi:10.3897/biss.9.182910</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-head"><h3>MEng Computer Science with Artificial Intelligence — 2:1</h3><span class="meta mono">2020 — 2024</span></div>
+      <div class="sub">University of Southampton</div>
+      <p>Individual project: multimodal ingredient extraction from product images, including Faster R-CNN reimplemented from scratch in PyTorch.</p>
+      <p>Modules included Machine Learning, Deep Learning, Computer Vision, NLP and Algorithmics.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>A Levels — A*, A*, A</h3><span class="meta mono">2018 — 2020</span></div>
+      <div class="sub">UTC Portsmouth</div>
+      <p>Computer Science, Maths and Physics, plus an EPQ (grade A) analysing neural networks.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>Certifications</h3></div>
+      <ul>
+        <li>IBM RAG and Agentic AI Professional Certificate (in progress, expected Feb 2027)</li>
+        <li>Machine Learning — Stanford (Andrew Ng)</li>
+        <li>Machine Learning with Python — IBM</li>
+        <li>Data Analysis with Python — IBM</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm open to AI/ML engineering and research engineering roles: permanent, contract or fixed-term. The best way to reach me is by email.</p>
+    <a class="email" href="mailto:ipiriyan2002@gmail.com">ipiriyan2002@gmail.com</a>
+    <div class="links-row">
+      <a href="https://github.com/ipiriyan2002" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/ipiriyan2002" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Ishaipiriyan Karunakularatnam</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var root = document.documentElement;
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
