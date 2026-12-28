@@ -17,124 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg: #ffffff;
-    --fg: #0a0a0a;
-    --muted: #6b6b6b;
-    --line: #e6e6e6;
-    --green: #1e4d36;
-    --gold: #b08d3c;
-    --maxw: 760px;
-    --github: #181717; 
-    --linkedin: #0A66C2; 
-  }
-  :root[data-theme="dark"] { 
-    --bg: #0a0a0a; 
-    --fg: #f2f2f2; 
-    --muted: #8e8e8e; 
-    --line: #1f1f1f; 
-    --green: #5fa37e; 
-    --gold: #d4b064; 
-    --github: #f0f6fc; 
-    --linkedin: #3b8fe0; 
-    color-scheme: dark; 
-  }
-  body { transition: background-color .25s, color .25s; }
-
-  .theme-toggle { background: none; border: 1px solid var(--line); color: var(--fg); width: 34px; height: 34px; border-radius: 50%;
-                  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: border-color .2s, color .2s; }
-  .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
-  .theme-toggle svg { width: 16px; height: 16px; }
-  .theme-toggle .sun { display: none; }
-  :root[data-theme="dark"] .theme-toggle .sun { display: block; }
-  :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-  .nav-right { display: flex; align-items: center; gap: 20px; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.7; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s, color .2s; }
-  a:hover { color: var(--green); border-color: var(--gold); }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; }
-
-  nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 5; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  nav .brand { font-weight: 600; border: 0; }
-  nav .brand span { color: var(--gold); }
-  nav ul { display: flex; gap: 20px; list-style: none; }
-  nav ul a { border: 0; color: var(--muted); font-size: 0.88rem; }
-  nav ul a:hover { color: var(--fg); }
-  @media (max-width: 700px) { nav ul { display: none; } }
-
-  header { padding: 110px 0 80px; }
-  .avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 28px;
-            border: 1px solid var(--line); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--gold); filter: grayscale(1); }
-  .kicker { color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 20px; }
-  h1 em { font-style: normal; color: var(--green); }
-  .lede { color: var(--muted); font-size: 1.08rem; max-width: 58ch; }
-  .lede em { font-style: normal; color: var(--green); font-weight: 500; }
-  .links-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 10px; font-size: 0.95rem; align-items: center;}
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid;
-       border-radius: 6px; font-weight: 500; line-height: 1.4; transition: background-color .2s, color .2s; }
-
-  .btn-gold  { border-color: var(--gold);  color: var(--gold); }
-  .btn-gold:hover  { background: var(--gold);  color: var(--bg); }
-
-  .btn-green { border-color: var(--green); color: var(--green); }
-  .btn-green:hover { background: var(--green); color: var(--bg); }
-  .btn svg.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  
-  .btn svg { width: 16px; height: 16px; fill: currentColor; }
-
-  .btn-github   { border-color: var(--github);   color: var(--github); }
-  .btn-github:hover   { background: var(--github);   color: var(--bg); }
-
-  .btn-linkedin { border-color: var(--linkedin); color: var(--linkedin); }
-  .btn-linkedin:hover { background: var(--linkedin); color: #fff; }
-  .status { font-size: 1rem; color: var(--muted); margin-top: 6px; min-height: 1.7em; }
-  .status #typed b { color: var(--gold); font-weight: 400; }
-  .caret { color: var(--gold); animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
-
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
-  h2::before { content: ""; width: 18px; height: 1px; background: var(--gold); }
-  h3 { font-size: 1.05rem; font-weight: 600; }
-  p + p { margin-top: 14px; }
-
-  .bio p { font-size: 1.05rem; }
-  .bio strong { font-weight: 500; color: var(--green); }
-
-  .stack { display: grid; grid-template-columns: 140px 1fr; row-gap: 14px; column-gap: 24px; }
-  .stack dt { color: var(--muted); font-size: 0.9rem; }
-  .stack dd { font-size: 0.95rem; }
-  @media (max-width: 560px) { .stack { grid-template-columns: 1fr; row-gap: 2px; } .stack dd { margin-bottom: 12px; } }
-
-  .item { padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .item:first-of-type { padding-top: 0; }
-  .item:last-child { border-bottom: 0; }
-  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .meta { color: var(--muted); }
-  .item .sub { color: var(--gold); font-size: 0.9rem; margin: 2px 0 8px; }
-  .item p, .item li { color: var(--muted); font-size: 0.95rem; }
-  .item ul { padding-left: 18px; margin-top: 6px; }
-  .tags { margin-top: 10px; color: var(--green); }
-  .metric { color: var(--green); font-weight: 600; }
-
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
-  .skills h3 { font-size: 0.95rem; margin-bottom: 6px; }
-  .skills h3::before { content: "— "; color: var(--gold); }
-  .skills p { color: var(--muted); font-size: 0.92rem; }
-
-  #contact p { color: var(--muted); max-width: 52ch; }
-  .email { display: inline-block; margin-top: 18px; font-size: 1.3rem; font-weight: 500; border-bottom: 2px solid var(--gold); }
-
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); }
-</style>
+<link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
@@ -179,7 +62,7 @@
         LinkedIn
       </a>
 
-      <a class="btn btn-green" href="resources/CV_Piriyan.pdf target="_blank" rel="noopener">
+      <a class="btn btn-green" href="resources/CV_Piriyan.pdf" target="_blank" rel="noopener">
       <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
         <polyline points="14 2 14 8 20 8"/>
@@ -392,49 +275,6 @@
   <div class="wrap">© <span id="yr">2026</span> Ishaipiriyan Karunakularatnam</div>
 </footer>
 
-<script>
-    // Edit these. Keep every line true.
-  const lines = [
-    ["currently", "looking for my next ML role"],
-    ["next up", "building JARVIS"],
-    ["cooking", "something spicy"],
-    ["reading", "Human Universe by Brian Cox"],
-    ["playing", "Terraria"]
-  ];
-  const el = document.getElementById('typed');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const render = (k, v) => `<b>${k}:</b> ${v}`;
-
-  if (reduce) {
-    el.innerHTML = render(...lines[0]);
-  } else {
-    let i = 0;
-    const type = async () => {
-      const [k, v] = lines[i];
-      const full = `${k}: ${v}`;
-      for (let n = 1; n <= full.length; n++) {            // type
-        const s = full.slice(0, n), c = s.indexOf(':');
-        el.innerHTML = c === -1 ? `<b>${s}</b>` : `<b>${s.slice(0, c + 1)}</b>${s.slice(c + 1)}`;
-        await new Promise(r => setTimeout(r, 45));
-      }
-      await new Promise(r => setTimeout(r, 2200));        // pause
-      for (let n = full.length; n >= 0; n--) {             // delete
-        const s = full.slice(0, n), c = s.indexOf(':');
-        el.innerHTML = c === -1 ? `<b>${s}</b>` : `<b>${s.slice(0, c + 1)}</b>${s.slice(c + 1)}`;
-        await new Promise(r => setTimeout(r, 20));
-      }
-      i = (i + 1) % lines.length;
-      type();
-    };
-    type();
-  }
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  document.getElementById('themeToggle').addEventListener('click', function () {
-    var root = document.documentElement;
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
