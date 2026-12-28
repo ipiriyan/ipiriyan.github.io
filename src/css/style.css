@@ -100,9 +100,11 @@ h1 em {
 }
 
 h2 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-family: var(--font-mono);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   margin-bottom: 28px;
 }
 
@@ -110,7 +112,7 @@ h2 {
 h2::before {
   content: "# ";
   content: "# " / "";
-  color: var(--theme-primary);
+  color: var(--theme-text);
 }
 
 h3 {
@@ -138,6 +140,26 @@ p + p {
 
 .meta {
   color: var(--theme-muted);
+}
+
+/* Tool names inside a sentence: <code>vLLM</code> */
+code {
+  padding: 2px 6px;
+  background: var(--theme-raised);
+  border-radius: 5px;
+  color: var(--theme-text);
+  font-family: var(--font-mono);
+  font-size: 0.88em; /* a little smaller than the words around it */
+}
+
+/* A line typed in a terminal: $ neofetch */
+.command {
+  color: var(--theme-soft);
+}
+
+.command span {
+  color: var(--theme-accent);
+  font-weight: 500;
 }
 
 /* Hidden on screen, but still read out by screen readers */
@@ -225,48 +247,49 @@ p + p {
 .btn-github   { background: #7A4BD6; } /* purple */
 .btn-linkedin { background: #0A66C2; } /* LinkedIn blue */
 
-/* The filled boxes. .item is one project, job, talk or degree */
-.fetch,
-.about-box,
-.item,
-.stack,
-.contact-box {
+/* The filled boxes. To box something, add the word "box" to its class in the HTML;
+   to unbox it, take the word out.
+   On hover, a green outline and a soft shadow fade in. Both are always there but
+   see-through, so only their colour changes and all four edges stay in step. */
+.box {
   padding: 26px;
   background: var(--theme-surface);
+  border: 1px solid transparent;
   border-radius: 14px;
+  box-shadow: 0 10px 24px transparent;
 }
 
-/* Hover: a green outline, a soft shadow and a small lift.
-   Only for devices with a mouse, so boxes do not get stuck "on" after a tap. */
+/* Only for devices with a mouse, so boxes do not get stuck "on" after a tap */
 @media (hover: hover) {
-  :is(.fetch, .about-box, .item, .stack, .contact-box, .jobs.is-ready) {
-    transition: transform .2s, box-shadow .2s;
+  .box {
+    transition: border-color .2s, box-shadow .2s;
   }
 
-  :is(.fetch, .about-box, .item, .stack, .contact-box, .jobs.is-ready):hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 0 1px var(--theme-primary), 0 10px 24px rgba(0, 0, 0, 0.18);
+  .box:hover {
+    border-color: var(--theme-primary);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   }
 }
 
-/* No lift for visitors who ask for less motion (the outline still shows) */
-@media (hover: hover) and (prefers-reduced-motion: reduce) {
-  :is(.fetch, .about-box, .item, .stack, .contact-box, .jobs.is-ready):hover {
-    transform: none;
+/* The neofetch box also lifts a little, unless a visitor asks for less motion */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero .fetch {
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+
+  .hero .fetch:hover {
+    transform: translateY(-3px);
   }
 }
 
 /* Phones: less space inside the boxes, so the text has more room */
 @media (max-width: 480px) {
-  .fetch,
-  .about-box,
-  .item,
-  .stack,
-  .contact-box {
+  .box {
     padding: 20px;
   }
 }
 
+/* .item is one project, job, talk or degree */
 .item-head {
   display: flex;
   flex-wrap: wrap;
@@ -279,6 +302,14 @@ p + p {
 .item li {
   color: var(--theme-soft);
   font-size: 0.95rem;
+}
+
+/* Important details: wrap them in <strong>. One per bullet at most.
+   .result is left out because the big number has its own style. */
+.item li strong,
+.item p:not(.result) strong {
+  font-weight: 600;
+  color: var(--theme-text);
 }
 
 .item ul {
@@ -305,7 +336,7 @@ p + p {
   flex-wrap: wrap;
   gap: 4px 16px;
   font-size: 0.8rem;
-  color: var(--theme-primary);
+  color: var(--theme-muted);
 }
 
 
@@ -407,7 +438,7 @@ nav ul a:hover {
 header {
   position: relative;
   isolation: isolate;
-  padding: 96px 0 88px;
+  padding: 88px 0 64px;
 }
 
 /* Intro background: a soft metallic sheen in dark mode, a sunset glow in light mode.
@@ -495,21 +526,31 @@ header::before {
   margin: 0;
 }
 
-.fetch .fetch-command {
-  margin-bottom: 16px;
-  color: var(--theme-soft);
+/* The three window dots: one red circle, with two "shadows" for the others */
+.fetch::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin-bottom: 18px;
+  background: #FF5F57;
+  border-radius: 50%;
+  box-shadow: 19px 0 #FEBC2E, 38px 0 #28C840;
 }
 
-.fetch-command span,
+.fetch .command {
+  margin-bottom: 16px;
+}
+
 .fetch-title b,
 .fetch dt {
-  color: var(--theme-primary);
+  color: var(--theme-accent);
   font-weight: 500;
 }
 
 .fetch-body {
   display: flex;
-  gap: 32px;
+  gap: 24px;
 }
 
 .fetch-logo {
@@ -517,22 +558,49 @@ header::before {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 184px; /* room for the tilted hat */
+  width: 200px; /* room for the tilted hat */
   min-height: 165px;
   font: inherit;
   font-weight: 500;
   font-variant-ligatures: none; /* stops the font joining symbols like |- together */
   color: var(--theme-accent);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* The straw hat: a smaller font size means a smaller hat */
 .fetch-logo .hat {
   transform: rotate(-30deg); /* minus tilts left, plus tilts right */
-  font-size: 7.8px;
+  transform-origin: 52% calc(50% + 25px); /* turns around the middle of the drawing */
+  font-size: 9.1px;
   font-weight: 700;
   line-height: 0.85; /* these two set the proportions: */
   letter-spacing: 0.15em; /* lower and wider, like the real hat */
   color: var(--hat-straw);
+}
+
+/* Hovering the neofetch box tosses the hat: "toss" moves it up and down,
+   "flip" turns it over once. js/hat.js adds "is-tossed" and removes it after
+   the hat lands, so the toss always finishes. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fetch-logo .hat.is-tossed {
+    animation: toss, flip linear;
+    animation-duration: 1.6s; /* bigger is slower */
+  }
+}
+
+@keyframes toss {
+  0%   { translate: 0 0; animation-timing-function: ease-out; }     /* slows as it rises */
+  40%  { translate: 0 -75px; animation-timing-function: ease-in; }  /* top of the toss */
+  80%  { translate: 0 0; animation-timing-function: ease-out; }     /* lands */
+  90%  { translate: 0 -7px; animation-timing-function: ease-in; }   /* small bounce */
+  100% { translate: 0 0; }
+}
+
+/* 330deg is the same tilt as -30deg, one full turn later */
+@keyframes flip {
+  0%        { transform: rotate(-30deg); }
+  80%, 100% { transform: rotate(330deg); }
 }
 
 .fetch-logo .shade {
@@ -575,7 +643,7 @@ header::before {
 .fetch-palette i:nth-child(6) { background: var(--theme-accent); }
 
 /* Small screens: hide the logo so the facts have room */
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .fetch-logo {
     display: none;
   }
@@ -584,7 +652,7 @@ header::before {
 /* Wide screens: intro on the left, facts on the right */
 @media (min-width: 1160px) {
   .hero {
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1.25fr;
     align-items: center;
   }
 }
@@ -593,36 +661,61 @@ header::before {
 /* ===== 6. Sections ===== */
 
 section {
-  padding: 56px 0;
+  padding: 44px 0;
 }
 
 /* About */
 .bio p {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
 
 .bio strong {
-  font-weight: 500;
-  color: var(--theme-primary);
+  font-weight: 600;
 }
 
 .bio .bio-note {
+  margin-top: 32px;
   font-size: 0.95rem;
 }
 
-/* Projects, talks and education: entries in a grid.
-   On small screens they stack in one column. */
-#projects .wrap,
-#talks .wrap,
-#education .wrap {
-  display: grid;
-  gap: 16px;
+/* Technologies, inside About: groups of tools. Each <dd> in the HTML is one tag. */
+.bio .stack-intro {
+  margin: 36px 0 20px;
 }
 
-#projects h2,
-#talks h2,
-#education h2 {
-  margin-bottom: 12px;
+.stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 32px 40px;
+}
+
+.stack > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+.stack dt {
+  width: 100%; /* keeps the label on its own line */
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--theme-accent);
+}
+
+.stack dd {
+  padding: 5px 12px;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Projects: boxes in a grid. On small screens they stack in one column. */
+#projects .wrap {
+  display: grid;
+  gap: 16px;
 }
 
 /* A heading with a link on the right */
@@ -640,6 +733,26 @@ section {
   margin-bottom: 0;
 }
 
+/* Project pictures. Until a picture is ready, "shot-empty" marks its place.
+   The empty ones are hidden: change display: none; to display: grid; to see them. */
+.shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  object-fit: cover; /* crops a picture to fit instead of squashing it */
+}
+
+.shot-empty {
+  display: none;
+  place-items: center;
+  padding: 16px;
+  border: 1px dashed var(--theme-border);
+  color: var(--theme-muted);
+  text-align: center;
+}
+
 /* The main project, with its result shown large */
 .featured .result {
   margin-bottom: 18px;
@@ -653,35 +766,122 @@ section {
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--theme-primary);
+  color: var(--theme-text);
 }
 
 .featured h3 {
   font-size: 1.35rem;
 }
 
-/* Tech stack */
-.stack {
+/* Talks and education: a timeline. "--rail" is how far in the line sits. */
+.list {
+  --rail: 5px;
+  --dot: var(--theme-muted);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 28px 40px;
+  gap: 40px;
 }
 
-.stack dt {
-  margin-bottom: 2px;
-  color: var(--theme-muted);
-  font-size: 0.85rem;
+#talks .list {
+  --dot: var(--theme-accent);
 }
 
-.stack dd {
+.list .item {
+  position: relative;
+  padding-left: 32px;
+}
+
+/* The dot */
+.list .item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(var(--rail) - 6px);
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--dot);
+  border-radius: 50%;
+}
+
+/* The line down to the next dot (the last entry has none) */
+.list .item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  bottom: -41px;
+  left: var(--rail);
+  width: 2px;
+  background: var(--theme-border);
+}
+
+.list .item > :last-child {
+  margin-bottom: 0;
+}
+
+.list .item-head {
+  flex-direction: column-reverse;
+}
+
+/* The small Talk / Publication labels */
+.badge {
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--dot);
+  border-radius: 6px;
+  color: var(--dot);
   font-weight: 500;
+}
+
+.badge-publication {
+  --dot: var(--theme-primary);
+}
+
+/* Fill in the dot of the entry under the mouse */
+@media (hover: hover) {
+  .list .item::before {
+    transition: background-color .2s;
+  }
+
+  .list .item:hover::before {
+    background: var(--dot);
+  }
+}
+
+/* Wider screens: the date moves to the left of the line */
+@media (min-width: 760px) {
+  .list {
+    --rail: 185px;
+  }
+
+  .list .item {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    column-gap: 48px;
+    align-items: baseline;
+    padding-left: 0;
+  }
+
+  /* Lets the title and date line up with the two columns */
+  .list .item-head {
+    display: contents;
+  }
+
+  .list .item > *,
+  .list h3 {
+    grid-column: 2;
+  }
+
+  .list .item-head .meta {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 /* Experience: a small list of companies, with the chosen one's roles beside it.
    js/experience.js builds the list and adds "is-ready". Without JavaScript,
    the companies simply appear one after another. */
 .job + .job {
-  margin-top: 16px;
+  margin-top: 36px;
 }
 
 .job h3 {
@@ -699,20 +899,9 @@ section {
   line-height: 1.4;
 }
 
-.jobs.is-ready {
-  padding: 26px;
-  background: var(--theme-surface);
-  border-radius: 14px;
-}
-
-/* Everything sits in one box, so the jobs inside need no box of their own */
-.jobs.is-ready .job,
-.jobs.is-ready .job:hover {
+/* Only one company shows at a time, so no gap is needed between them */
+.jobs.is-ready .job {
   margin: 0;
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  transform: none;
 }
 
 /* The company name is already in the list */
@@ -797,13 +986,6 @@ section {
   }
 }
 
-/* Phones: match the smaller spacing of the other boxes */
-@media (max-width: 480px) {
-  .jobs.is-ready {
-    padding: 20px;
-  }
-}
-
 /* Contact */
 #contact p {
   max-width: 60ch;
@@ -812,12 +994,16 @@ section {
 
 .email {
   display: inline-block;
-  margin-top: 22px;
-  font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 4vw, 2.2rem);
-  font-weight: 600;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 4vw, 1.9rem);
+  font-weight: 500;
   line-height: 1.3;
   border-bottom: 2px solid var(--theme-primary);
+}
+
+#contact .command {
+  margin-top: 26px;
 }
 
 #contact .links-row {
@@ -826,37 +1012,29 @@ section {
 
 /* Large screens: use the full width */
 @media (min-width: 900px) {
-  .about-box {
+  .about-text {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px 48px;
   }
 
-  .bio p {
+  .about-text p {
     margin: 0;
   }
 
-  .bio .bio-note {
-    grid-column: 1 / -1;
-  }
-
-  #projects .wrap,
-  #talks .wrap,
-  #education .wrap {
+  #projects .wrap {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  #projects h2,
-  #talks h2,
-  #education h2,
   .featured {
     grid-column: 1 / -1;
   }
 
-  /* Main project: result on the left, description on the right */
+  /* Main project: picture and result on the left, description on the right */
   .featured {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 1.7fr;
+    grid-template-rows: repeat(4, auto) 1fr; /* keeps the text together at the top */
     column-gap: 40px;
     padding: 36px;
   }
@@ -865,17 +1043,18 @@ section {
     grid-column: 2;
   }
 
-  .featured .result {
+  .featured .featured-side {
     grid-column: 1;
     grid-row: 1 / span 5;
     align-self: center;
+  }
+
+  .featured .result {
     margin: 0;
   }
 
   /* In narrow columns, put the date above the title */
-  #projects .item:not(.featured) .item-head,
-  #talks .item-head,
-  #education .item-head {
+  #projects .item:not(.featured) .item-head {
     flex-direction: column-reverse;
     align-items: flex-start;
   }
@@ -888,4 +1067,12 @@ footer {
   padding: 32px 0 48px;
   color: var(--theme-muted);
   font-size: 0.85rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
 }

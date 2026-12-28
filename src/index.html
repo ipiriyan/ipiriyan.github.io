@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Piriyan Karunakularatnam — AI / ML Engineer</title>
+<title>Ishaipiriyan Karunakularatnam</title>
 <meta name="description" content="AI/ML engineer in the UK working across LLMs, computer vision, OCR and NLP — from research to production." />
 <script>
   /* Set theme before paint to avoid a flash: saved choice, else system setting */
@@ -64,8 +64,8 @@
     </div>
 
     <!-- Quick facts, styled like the neofetch terminal tool. Keep every line true. -->
-    <div class="fetch mono">
-      <p class="fetch-command" aria-hidden="true"><span>$</span> neofetch</p>
+    <div class="fetch box mono">
+      <p class="command" aria-hidden="true"><span>$</span> neofetch</p>
       <div class="fetch-body">
         <!-- ASCII art: replace the text inside the "hat" span. Its size and tilt are set by .fetch-logo .hat in the CSS. -->
         <pre class="fetch-logo" aria-hidden="true">
@@ -109,7 +109,7 @@
 <section id="about" class="bio">
   <div class="wrap">
     <h2>About</h2>
-    <div class="about-box">
+    <div class="about-text">
       <p>
         I'm an AI and machine learning engineer with an MEng in Computer Science with AI from the University of Southampton
         and over two years of industry research experience. Most recently I was a <strong>Research Associate on the Digital team at the
@@ -118,11 +118,41 @@
       <p>
         I work across the full ML lifecycle: framing the problem with stakeholders, choosing and benchmarking models,
         fine-tuning, measuring results rigorously, and shipping systems people can use. I'm comfortable on HPC clusters,
-        I serve open-weight models with vLLM, and I've implemented architectures like Faster R-CNN from the original papers.
+        I serve open-weight models with <code>vLLM</code>, and I've implemented architectures like Faster R-CNN from the original papers.
         Right now I'm focused on model training and fine-tuning, and on building my own personal AI assistant.
       </p>
-      <p class="meta bio-note">Outside of code: cooking, manga &amp; anime, and photography. I speak English and Tamil.</p>
     </div>
+
+    <!-- Each <dd> is one tag. Keep this to the important ones. -->
+    <p class="stack-intro">Here are some technologies I'm working with:</p>
+    <dl class="stack">
+      <div>
+        <dt>Languages</dt>
+        <dd>Python</dd>
+        <dd>Bash</dd>
+        <dd>HTML</dd>
+        <dd>CSS</dd>
+        <dd>JavaScript</dd>
+      </div>
+      <div>
+        <dt>Machine learning &amp; LLMs</dt>
+        <dd>PyTorch</dd>
+        <dd>Hugging Face Transformers</dd>
+        <dd>LangChain</dd>
+        <dd>vLLM</dd>
+        <dd>RAG</dd>
+        <dd>LoRA fine-tuning</dd>
+      </div>
+      <div>
+        <dt>Tools &amp; infrastructure</dt>
+        <dd>Linux</dd>
+        <dd>Git</dd>
+        <dd>HPC</dd>
+        <dd>Slurm</dd>
+      </div>
+    </dl>
+
+    <p class="meta bio-note">Outside of code: cooking, manga &amp; anime, and photography. I speak English and Tamil.</p>
   </div>
 </section>
 
@@ -133,8 +163,13 @@
       <a href="https://github.com/ipiriyan" target="_blank" rel="noopener">More on GitHub →</a>
     </div>
 
-    <div class="item featured">
-      <p class="result"><strong>86–91%</strong> F1 across key fields</p>
+    <!-- Pictures: save yours in src/resources, then replace a whole <div class="shot shot-empty ...">...</div> with:
+         <img class="shot" src="resources/my-picture.png" alt="Say what the picture shows" /> -->
+    <div class="item box featured">
+      <div class="featured-side">
+        <div class="shot shot-empty meta mono">Image: scanned page → clean data</div>
+        <p class="result"><strong>86–91%</strong> F1 across key fields</p>
+      </div>
       <div class="item-head"><h3>LLM document-understanding system</h3><span class="meta mono">2024 — 2025</span></div>
       <div class="sub">Royal Botanic Gardens, Kew</div>
       <p>
@@ -146,54 +181,40 @@
       <p class="item-link"><a href="https://doi.org/10.3897/biss.9.182910" target="_blank" rel="noopener">Published abstract →</a></p>
     </div>
 
-    <div class="item">
+    <div class="item box">
+      <div class="shot shot-empty meta mono">Image: paper → extracted record</div>
       <div class="item-head"><h3>Scientific information-extraction toolkit</h3><span class="meta mono">2025 — 2026</span></div>
       <div class="sub">Royal Botanic Gardens, Kew · Presented at TDWG 2026</div>
       <p>
         A reusable two-stage LLM toolkit. It first finds the relevant passages in academic papers, then extracts validated, schema-bound
-        records from them. Models are served with vLLM on GPU nodes and run as batch jobs via Slurm. Results are checked against external APIs,
-        and the system is measured against a hand-built gold-standard set.
+        records from them. Models are served with <code>vLLM</code> on GPU nodes and run as batch jobs via <code>Slurm</code>. Results are checked against external APIs,
+        and the system is measured against a <strong>hand-built gold-standard set</strong>.
       </p>
       <p class="tags mono"><span>vLLM</span> <span>Pydantic</span> <span>REST APIs</span> <span>Evaluation</span></p>
     </div>
 
-    <div class="item">
+    <div class="item box">
+      <div class="shot shot-empty meta mono">Image: detected boxes on a photo</div>
       <div class="item-head"><h3>Faster R-CNN from scratch &amp; multimodal extraction</h3><span class="meta mono">2022 — 2023</span></div>
       <div class="sub">MEng individual project, University of Southampton</div>
       <p>
-        I implemented Faster R-CNN in PyTorch from the original paper: the region proposal network, anchor generation and detection head.
+        I implemented <strong>Faster R-CNN in PyTorch from the original paper</strong>: the region proposal network, anchor generation and detection head.
         I combined it with OCR to classify product images and flag listings derived from endangered species. The model was trained on HPC.
       </p>
       <p class="tags mono"><span>PyTorch</span> <span>Computer vision</span> <span>MMOCR</span></p>
       <!-- <p><a href="https://github.com/ipiriyan/REPO">Code →</a></p> -->
     </div>
 
-    <div class="item">
+    <div class="item box">
+      <div class="shot shot-empty meta mono">Image: crawler running</div>
       <div class="item-head"><h3>NLP web crawler</h3><span class="meta mono">2023</span></div>
       <div class="sub">Royal Botanic Gardens, Kew</div>
       <p>
-        I optimised and deployed an NLP crawler for testing on live websites and packaged it with Miniconda for reproducible, cross-platform installation.
-        I also wrote the user documentation and co-hosted a training workshop for 30+ non-technical users.
+        I optimised and deployed an NLP crawler for testing on live websites and packaged it with <code>Miniconda</code> for reproducible, cross-platform installation.
+        I also wrote the user documentation and co-hosted a training workshop for <strong>30+ non-technical users</strong>.
       </p>
       <p class="tags mono"><span>Python</span> <span>Anaconda</span> <span>Documentation</span></p>
     </div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="wrap">
-    <h2>Tech stack</h2>
-    <dl class="stack">
-      <div><dt>Languages</dt><dd>Python, Bash</dd></div>
-      <div><dt>ML / DL</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn</dd></div>
-      <div><dt>LLM frameworks</dt><dd>LangChain</dd></div>
-      <div><dt>LLM techniques</dt><dd>RAG, LoRA fine-tuning, structured output, prompt design</dd></div>
-      <div><dt>Inference</dt><dd>vLLM, Ollama, llama.cpp</dd></div>
-      <div><dt>Data</dt><dd>Pandas, NumPy, Pydantic</dd></div>
-      <div><dt>Documents &amp; OCR</dt><dd>PyMuPDF, Tesseract, Kraken, MMOCR</dd></div>
-      <div><dt>Infrastructure</dt><dd>Linux, HPC, Slurm</dd></div>
-      <div><dt>Dev tools</dt><dd>Git, uv, Miniconda</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -203,17 +224,17 @@
 
     <!-- js/experience.js lists each company (the <h3>) on the left, and shows its roles when clicked.
          New role at the same company: copy a <div class="role">. New company: copy a whole <article>. -->
-    <div class="jobs">
+    <div class="jobs box">
       <article class="item job">
         <h3>Royal Botanic Gardens, Kew</h3>
         <div class="role">
           <div class="item-head"><h4>Research Associate — Digital</h4><span class="meta mono">Oct 2024 — Oct 2026</span></div>
           <div class="sub">London</div>
           <ul>
-            <li>Designed and built an end-to-end LLM system turning unstructured text into structured datasets, reaching 86–91% F1 across key fields.</li>
+            <li>Designed and built an end-to-end LLM system turning unstructured text into structured datasets, reaching <strong>86–91% F1</strong> across key fields.</li>
             <li>Benchmarked LLMs and OCR engines for accuracy and speed, and developed chunking strategies for long documents.</li>
-            <li>Served LLMs with vLLM on GPU nodes of an HPC cluster, running large batch workloads via Slurm.</li>
-            <li>Curated annotated ground-truth sets for evaluation, and enforced data quality with Pydantic validation and source traceability.</li>
+            <li>Served LLMs with <code>vLLM</code> on GPU nodes of an HPC cluster, running large batch workloads via <code>Slurm</code>.</li>
+            <li>Curated annotated ground-truth sets for evaluation, and enforced data quality with <code>Pydantic</code> validation and source traceability.</li>
             <li>Built a reusable, documented extraction toolkit for academic literature.</li>
             <li>Wrote user documentation and co-hosted a training workshop for 30+ non-specialist users.</li>
           </ul>
@@ -223,7 +244,7 @@
           <div class="sub">Hybrid</div>
           <ul>
             <li>Optimised and deployed NLP software for testing on live websites.</li>
-            <li>Packaged the software with Miniconda for reproducible, cross-platform installation.</li>
+            <li>Packaged the software with <code>Miniconda</code> for reproducible, cross-platform installation.</li>
             <li>Worked with cross-functional teams and wrote guides for non-technical users.</li>
           </ul>
         </div>
@@ -235,7 +256,7 @@
           <div class="item-head"><h4>Research Assistant</h4><span class="meta mono">Feb 2023 — Jun 2023</span></div>
           <ul>
             <li>Built a data pre-processing pipeline for OCR model training, with automated config generation.</li>
-            <li>Trained and benchmarked deep learning models on GPU HPC nodes via Slurm on the CORD dataset, with full error analysis.</li>
+            <li>Trained and benchmarked deep learning models on GPU HPC nodes via <code>Slurm</code> on the CORD dataset, with full error analysis.</li>
             <li>Wrote documentation, fixed bugs and tested models, continuing voluntarily after the contract ended.</li>
           </ul>
         </div>
@@ -249,19 +270,21 @@
 <section id="talks">
   <div class="wrap">
     <h2>Talks &amp; publications</h2>
-    <div class="item">
-      <div class="item-head"><h3>LLM-Based Pipeline for Extracting Nomenclatural Acts from Taxonomic Literature</h3><span class="meta mono">Talk · 2026</span></div>
-      <div class="sub">TDWG 2026 · Oslo, Norway (online contributed talk)</div>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>LLM-based transcription of botanical catalogues for digital access to special collections</h3><span class="meta mono">Talk · 2025</span></div>
-      <div class="sub">Living Data 2025 · Bogotá, Colombia (in-person contributed talk)</div>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>LLM-Based Transcription of Botanical Catalogues for Digital Access to Special Collections</h3><span class="meta mono">Publication · 2025</span></div>
-      <div class="sub">Biodiversity Information Science and Standards (BISS), 9: e182910</div>
-      <p>Karunakularatnam, I., Nicolson, N., Reis, P., &amp; Upton, M. Conference abstract.
-        <a href="https://doi.org/10.3897/biss.9.182910" target="_blank" rel="noopener">doi:10.3897/biss.9.182910</a></p>
+    <div class="list">
+      <div class="item">
+        <div class="item-head"><h3>LLM-Based Pipeline for Extracting Nomenclatural Acts from Taxonomic Literature</h3><span class="meta mono"><span class="badge">Talk</span>2026</span></div>
+        <div class="sub">TDWG 2026 · Oslo, Norway (online contributed talk)</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><h3>LLM-based transcription of botanical catalogues for digital access to special collections</h3><span class="meta mono"><span class="badge">Talk</span>2025</span></div>
+        <div class="sub">Living Data 2025 · Bogotá, Colombia (in-person contributed talk)</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><h3>LLM-Based Transcription of Botanical Catalogues for Digital Access to Special Collections</h3><span class="meta mono"><span class="badge badge-publication">Publication</span>2025</span></div>
+        <div class="sub">Biodiversity Information Science and Standards (BISS), 9: e182910</div>
+        <p>Karunakularatnam, I., Nicolson, N., Reis, P., &amp; Upton, M. Conference abstract.
+          <a href="https://doi.org/10.3897/biss.9.182910" target="_blank" rel="noopener">doi:10.3897/biss.9.182910</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -269,25 +292,27 @@
 <section id="education">
   <div class="wrap">
     <h2>Education</h2>
-    <div class="item">
-      <div class="item-head"><h3>MEng Computer Science with Artificial Intelligence — 2:1</h3><span class="meta mono">2020 — 2024</span></div>
-      <div class="sub">University of Southampton</div>
-      <p>Individual project: multimodal ingredient extraction from product images, including Faster R-CNN reimplemented from scratch in PyTorch.</p>
-      <p>Modules included Machine Learning, Deep Learning, Computer Vision, NLP and Algorithmics.</p>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>A Levels — A*, A*, A</h3><span class="meta mono">2018 — 2020</span></div>
-      <div class="sub">UTC Portsmouth</div>
-      <p>Computer Science, Maths and Physics, plus an EPQ (grade A) analysing neural networks.</p>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>Certifications</h3></div>
-      <ul>
-        <li>IBM RAG and Agentic AI Professional Certificate (in progress, expected Feb 2027)</li>
-        <li>Machine Learning — Stanford (Andrew Ng)</li>
-        <li>Machine Learning with Python — IBM</li>
-        <li>Data Analysis with Python — IBM</li>
-      </ul>
+    <div class="list">
+      <div class="item">
+        <div class="item-head"><h3>MEng Computer Science with Artificial Intelligence — 2:1</h3><span class="meta mono">2020 — 2024</span></div>
+        <div class="sub">University of Southampton</div>
+        <p>Individual project: multimodal ingredient extraction from product images, including Faster R-CNN reimplemented from scratch in PyTorch.</p>
+        <p>Modules included Machine Learning, Deep Learning, Computer Vision, NLP and Algorithmics.</p>
+      </div>
+      <div class="item">
+        <div class="item-head"><h3>A Levels — A*, A*, A</h3><span class="meta mono">2018 — 2020</span></div>
+        <div class="sub">UTC Portsmouth</div>
+        <p>Computer Science, Maths and Physics, plus an EPQ (grade A) analysing neural networks.</p>
+      </div>
+      <div class="item">
+        <div class="item-head"><h3>Certifications</h3></div>
+        <ul>
+          <li>IBM RAG and Agentic AI Professional Certificate (in progress, expected Feb 2027)</li>
+          <li>Machine Learning — Stanford (Andrew Ng)</li>
+          <li>Machine Learning with Python — IBM</li>
+          <li>Data Analysis with Python — IBM</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -295,8 +320,9 @@
 <section id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <div class="contact-box">
+    <div class="box">
       <p>I'm open to AI/ML engineering and research engineering roles: permanent, contract or fixed-term. The best way to reach me is by email.</p>
+      <p class="command mono" aria-hidden="true"><span>$</span> contact --email</p>
       <a class="email" href="mailto:ipiriyan2002@gmail.com">ipiriyan2002@gmail.com</a>
       <div class="links-row">
         <a href="https://github.com/ipiriyan" target="_blank" rel="noopener">GitHub</a>
@@ -307,10 +333,14 @@
 </section>
 
 <footer>
-  <div class="wrap">© <span id="yr">2026</span> Ishaipiriyan Karunakularatnam</div>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Ishaipiriyan Karunakularatnam</span>
+    <span class="mono" aria-hidden="true">Process finished with exit code 0</span>
+  </div>
 </footer>
 
 <script src="js/main.js"></script>
 <script src="js/experience.js"></script>
+<script src="js/hat.js"></script>
 </body>
 </html>
