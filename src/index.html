@@ -141,11 +141,20 @@
 <section id="about" class="bio">
   <div class="wrap">
     <h2>About me</h2>
+    <div class="about">
     <div class="about-text">
       <p>I'm an ML engineer who's curious about what AI can do. I did my Master's in Southampton University. Most recently I was a <strong>Research Associate on the Digital team at the Royal Botanic Gardens, Kew</strong>.</p>
       <p>I built an LLM system there that turns unstructured text into structured datasets, then co-hosted a workshop to train 30+ non-specialist users. </p>
       <p>I like owning the whole problem: working out what people need, finding or fine-tuning the right model, building the system around it, and shipping something they can use.</p>
 
+    </div>
+    <!-- Click to flip between the two pictures (js/photo.js) -->
+    <button class="about-photo" type="button" title="Click to flip">
+      <span class="flip">
+        <img class="flip-front" src="resources/me-web.jpg" alt="me by the dock" width="900" height="1200" aria-hidden="false" />
+        <img class="flip-back" src="resources/my_fav_pic-web.jpg" alt="a great sunset shot from Cornwall" width="900" height="1200" aria-hidden="true" />
+      </span>
+    </button>
     </div>
     <!-- Each <dd> is one tag. Keep this to the important ones.
     <p class="stack-intro">Here are some technologies I'm working with:</p>
@@ -367,5 +376,6 @@
 <script src="js/intro.js"></script>
 <script src="js/experience.js"></script>
 <script src="js/hat.js"></script>
+<script src="js/photo.js"></script>
 </body>
 </html>
