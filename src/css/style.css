@@ -21,7 +21,7 @@
   --font-heading: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --maxw: 1160px;
+  --maxw: 1200px;
 }
 
 /* Dark theme: graphite */
@@ -56,6 +56,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 56px; /* stops the nav covering headings you jump to */
+}
+
+/* Jump instead of sliding for visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -101,10 +108,10 @@ h1 em {
 
 h2 {
   font-family: var(--font-mono);
-  font-size: clamp(1.45rem, 3vw, 1.9rem);
-  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   margin-bottom: 28px;
 }
 
@@ -142,7 +149,7 @@ p + p {
   color: var(--theme-muted);
 }
 
-/* Tool names inside a sentence: <code>vLLM</code> */
+/* Tools and libraries, everywhere on the page: <code>vLLM</code> */
 code {
   padding: 2px 6px;
   background: var(--theme-raised);
@@ -160,6 +167,13 @@ code {
 .command span {
   color: var(--theme-accent);
   font-weight: 500;
+}
+
+/* Green marks job titles and companies */
+.role h4,
+.company,
+.bio strong {
+  color: var(--theme-primary);
 }
 
 /* Hidden on screen, but still read out by screen readers */
@@ -304,10 +318,9 @@ code {
   font-size: 0.95rem;
 }
 
-/* Important details: wrap them in <strong>. One per bullet at most.
-   .result is left out because the big number has its own style. */
+/* Important details: wrap them in <strong>. One per bullet at most. */
 .item li strong,
-.item p:not(.result) strong {
+.item p strong {
   font-weight: 600;
   color: var(--theme-text);
 }
@@ -326,7 +339,15 @@ code {
   margin: 4px 0 12px;
 }
 
+/* A project's links, grouped in the bottom right corner of its box */
 .item .item-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+  max-width: none;
+  margin-top: auto; /* pushes the links to the bottom when the box is stretched */
+  padding-top: 20px;
   font-size: 0.9rem;
 }
 
@@ -334,9 +355,7 @@ code {
 .item .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 0.8rem;
-  color: var(--theme-muted);
+  gap: 8px;
 }
 
 
@@ -382,12 +401,6 @@ nav ul a:hover {
   color: var(--theme-text);
 }
 
-/* Small screens: hide the nav links */
-@media (max-width: 700px) {
-  nav ul {
-    display: none;
-  }
-}
 
 .nav-right {
   display: flex;
@@ -419,6 +432,45 @@ nav ul a:hover {
   height: 16px;
 }
 
+/* Small screens: the links drop down from a menu button.
+   js/main.js adds "is-open" to the list when the button is pressed. */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 740px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 24px 12px;
+    background: var(--theme-background);
+    border-bottom: 1px solid var(--theme-border);
+  }
+
+  nav ul.is-open {
+    display: flex;
+  }
+
+  nav ul a {
+    display: block;
+    padding: 12px 0; /* easy to tap */
+    font-size: 1rem;
+  }
+}
+
 /* Show the moon in light mode and the sun in dark mode */
 .theme-toggle .sun {
   display: none;
@@ -435,10 +487,62 @@ nav ul a:hover {
 
 /* ===== 5. Intro ===== */
 
+/* Fills the whole screen when the site opens */
 header {
   position: relative;
   isolation: isolate;
-  padding: 88px 0 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh; /* allows for the address bar on phones */
+  padding: 64px 0 88px;
+}
+
+header .wrap {
+  width: 100%;
+}
+
+/* Everything after the intro: a solid sheet that slides up over it */
+.page {
+  position: relative;
+  z-index: 1;
+  background: var(--theme-background);
+  border-top: 1px solid var(--theme-border); /* the edge you see sliding up */
+  transition: background-color .25s;
+}
+
+/* Hold the intro still while the sheet covers it. Only where the whole intro
+   fits on screen; elsewhere it scrolls away as normal, so nothing is cut off. */
+@media (min-width: 1160px) and (min-height: 680px) {
+  header {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* The link at the bottom of the intro */
+.slide-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0;
+  color: var(--theme-muted);
+}
+
+.slide-cue span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-cue span {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  50% { translate: 0 5px; }
 }
 
 /* Intro background: a soft metallic sheen in dark mode, a sunset glow in light mode.
@@ -474,6 +578,7 @@ header::before {
   max-width: 46ch;
   color: var(--theme-soft);
   font-size: 1.15rem;
+  text-wrap: balance;
 }
 
 .status {
@@ -520,6 +625,11 @@ header::before {
 .fetch {
   font-size: 0.85rem;
   line-height: 1.65;
+}
+
+/* Dark mode: a lighter grey, so the box stands out from the page */
+:root[data-theme="dark"] .fetch {
+  background: var(--theme-raised);
 }
 
 .fetch p {
@@ -664,8 +774,82 @@ section {
   padding: 44px 0;
 }
 
-/* About */
+/* About: one column, kept narrow enough to read comfortably */
+.about-text {
+  max-width: 72ch;
+}
+
+/* The photo: under the text on small screens, to its right on wider ones */
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  margin-top: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  perspective: 1200px; /* gives the flip its depth: smaller is more dramatic */
+}
+
+.about-photo:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 4px;
+}
+
+/* The card that turns over, with one picture on each side.
+   js/photo.js adds "is-flipped" on click. */
+.flip {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flip {
+    transition: transform .7s ease-in-out;
+  }
+}
+
+.flip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: bottom; /* trims the sky, not the person */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden; /* hides each picture while it faces away */
+}
+
+.flip .flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (min-width: 800px) {
+  .about {
+    display: grid;
+    grid-template-columns: 1fr minmax(260px, 340px);
+    align-items: center;
+    gap: 56px;
+  }
+
+  .about-photo {
+    margin: 0;
+  }
+}
+
 .bio p {
+  color: var(--theme-soft);
   font-size: 1.15rem;
 }
 
@@ -674,6 +858,7 @@ section {
 }
 
 .bio .bio-note {
+  color: var(--theme-muted);
   margin-top: 32px;
   font-size: 0.95rem;
 }
@@ -703,19 +888,29 @@ section {
   color: var(--theme-accent);
 }
 
-.stack dd {
-  padding: 5px 12px;
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border);
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 500;
+.stack code {
+  display: block;
+  padding: 4px 10px;
 }
 
-/* Projects: boxes in a grid. On small screens they stack in one column. */
+/* Projects: boxes that wrap onto new rows and stretch to fill each row.
+   300px is the narrowest a box gets before it wraps, so at most three fit in a row. */
 #projects .wrap {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px;
+}
+
+#projects .item {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 min(100%, 300px);
+}
+
+/* The heading and the main project each take a whole row */
+#projects .section-head,
+#projects .featured {
+  flex-basis: 100%;
 }
 
 /* A heading with a link on the right */
@@ -725,7 +920,6 @@ section {
   justify-content: space-between;
   align-items: baseline;
   gap: 0 24px;
-  grid-column: 1 / -1;
   margin-bottom: 12px;
 }
 
@@ -733,42 +927,7 @@ section {
   margin-bottom: 0;
 }
 
-/* Project pictures. Until a picture is ready, "shot-empty" marks its place.
-   The empty ones are hidden: change display: none; to display: grid; to see them. */
-.shot {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  object-fit: cover; /* crops a picture to fit instead of squashing it */
-}
-
-.shot-empty {
-  display: none;
-  place-items: center;
-  padding: 16px;
-  border: 1px dashed var(--theme-border);
-  color: var(--theme-muted);
-  text-align: center;
-}
-
-/* The main project, with its result shown large */
-.featured .result {
-  margin-bottom: 18px;
-  color: var(--theme-soft);
-}
-
-.featured .result strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: clamp(2.6rem, 6vw, 4rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--theme-text);
-}
-
+/* The main project, across the full width */
 .featured h3 {
   font-size: 1.35rem;
 }
@@ -1012,45 +1171,12 @@ section {
 
 /* Large screens: use the full width */
 @media (min-width: 900px) {
-  .about-text {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 48px;
-  }
-
-  .about-text p {
-    margin: 0;
-  }
-
-  #projects .wrap {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .featured {
-    grid-column: 1 / -1;
-  }
-
-  /* Main project: picture and result on the left, description on the right */
-  .featured {
-    display: grid;
-    grid-template-columns: 1fr 1.7fr;
-    grid-template-rows: repeat(4, auto) 1fr; /* keeps the text together at the top */
-    column-gap: 40px;
     padding: 36px;
   }
 
-  .featured > * {
-    grid-column: 2;
-  }
-
-  .featured .featured-side {
-    grid-column: 1;
-    grid-row: 1 / span 5;
-    align-self: center;
-  }
-
-  .featured .result {
-    margin: 0;
+  .featured p {
+    max-width: 90ch; /* stops the lines getting too long to read */
   }
 
   /* In narrow columns, put the date above the title */
